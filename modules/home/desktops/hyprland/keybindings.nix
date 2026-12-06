@@ -204,7 +204,8 @@ in {
       for key, dir in pairs(directions) do
         hl.bind(mod .. " + " .. key, hl.dsp.focus({ direction = dir }))
         hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.swap({ direction = dir }))
-        hl.bind(mod .. " + CONTROL + " .. key, hl.dsp.group.move_window({ direction = dir }))
+        hl.bind(mod .. " + CONTROL + " .. key, hl.dsp.window.move({ into_group = dir }))
+        hl.bind(mod .. " + CONTROL + SHIFT + " .. key, hl.dsp.window.move({ out_of_group = dir }))
         hl.bind("ALT + CONTROL + " .. key, hl.dsp.window.move({ direction = dir }))
         hl.bind(mod .. " + ALT + " .. key, hl.dsp.workspace.move({ monitor = dir }))
       end
