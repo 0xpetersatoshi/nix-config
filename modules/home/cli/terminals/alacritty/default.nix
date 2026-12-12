@@ -23,10 +23,9 @@ in {
     programs.alacritty = {
       enable = true;
 
-      # On Darwin the .app bundle from the Nix package is not linked into
-      # /Applications, so install via homebrew instead and let home-manager
-      # only manage the config file.
-      package = lib.mkIf pkgs.stdenv.isDarwin null;
+      # On Darwin the Homebrew cask was disabled (fails Gatekeeper, 2026-09-01),
+      # so use the nixpkgs package; home-manager links the .app into
+      # ~/Applications/Home Manager Apps.
 
       settings = {
         general = {

@@ -24,7 +24,6 @@ in {
       ];
 
       casks = [
-        "alacritty"
         "ghostty"
         "kitty"
         "podman-desktop"
