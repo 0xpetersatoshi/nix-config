@@ -3,6 +3,8 @@
     awscli2
     buildkite-cli
     crane
+    devin-cli
+    devin-desktop
     doppler
     graphite-cli
     gws
