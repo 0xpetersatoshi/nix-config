@@ -21,10 +21,9 @@
 
   cli.ai.cursor.enable = true;
 
-
   desktops.addons.darwin = {
     aerospace.enable = true;
-    sketchybar.enable = true;
+    sketchybar.enable = false;
   };
 
   roles = {

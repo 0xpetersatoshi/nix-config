@@ -44,7 +44,7 @@
       ShowStatusBar = true;
     };
     NSGlobalDomain = {
-      _HIHideMenuBar = true;
+      _HIHideMenuBar = false;
       InitialKeyRepeat = 10;
       KeyRepeat = 2;
     };
@@ -85,7 +85,7 @@
 
   services.${namespace} = {
     kanata.enable = true;
-    sketchybar.enable = true;
+    sketchybar.enable = false;
   };
 
   roles = {
