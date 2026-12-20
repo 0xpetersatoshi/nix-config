@@ -152,6 +152,10 @@ in {
     lshw
     pciutils
     t3code # `t3 pair` / `t3 project` CLI for the t3code service below
+    # Antigravity provider for T3: point its binary path at /run/current-system/sw/bin/agy_acp_server
+    # (a generic downloaded binary likely won't run on NixOS). `agy` is for signing in and testing.
+    antigravity-acp
+    antigravity-cli
   ];
 
   hardware = {
