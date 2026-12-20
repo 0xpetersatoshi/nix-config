@@ -305,7 +305,7 @@ in {
       WorkingDirectory = "/home/${config.user.name}";
       ExecStart = "${pkgs.t3code}/bin/t3 serve --host 127.0.0.1 --port 3773 --tailscale-serve --tailscale-serve-port 8443";
       Restart = "always";
-      # API keys for the OpenCode instances T3 spawns (OpenRouter / Fireworks models).
+      # API keys for the OpenCode instances T3 spawns (OpenRouter / Fireworks / Zen models).
       EnvironmentFile = config.sops.templates."t3code.env".path;
     };
   };
@@ -317,11 +317,13 @@ in {
     secrets = {
       openrouter-api-key.sopsFile = lib.snowfall.fs.get-file "secrets/appbox.yaml";
       fireworks-api-key.sopsFile = lib.snowfall.fs.get-file "secrets/appbox.yaml";
+      opencode-zen-api-key.sopsFile = lib.snowfall.fs.get-file "secrets/appbox.yaml";
     };
     templates."t3code.env" = {
       content = ''
         OPENROUTER_API_KEY=${config.sops.placeholder.openrouter-api-key}
         FIREWORKS_API_KEY=${config.sops.placeholder.fireworks-api-key}
+        OPENCODE_API_KEY=${config.sops.placeholder.opencode-zen-api-key}
       '';
       restartUnits = ["t3code.service"];
     };
