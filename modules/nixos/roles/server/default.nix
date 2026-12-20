@@ -25,6 +25,9 @@ in {
       };
 
       vpn.tailscale.enable = true;
+      # Servers resolve via DHCP DNS; MagicDNS's "~." route would make every lookup (and every
+      # container's) depend on tailscaled and the tailnet's global resolvers.
+      tailscale.extraSetFlags = ["--accept-dns=false"];
 
       getty.autologinUser = "peter";
       # openiscsi = {
