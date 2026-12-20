@@ -6,7 +6,11 @@
 
   cli.programs.nh.enable = true;
   cli.ai.claude-code.enable = true;
+  cli.ai.opencode.enable = true;
+  cli.languages.go.enable = true;
   cli.languages.python.enable = true;
+  cli.languages.rust.enable = true;
+  cli.languages.typescript.enable = true;
 
   # Git using the host's generated SSH key (see generateUserSSHKey in the appbox system config)
   # for both auth and commit signing. Not the shared cli.programs.git module: that signs via

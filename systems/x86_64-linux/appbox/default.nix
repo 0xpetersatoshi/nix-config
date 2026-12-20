@@ -305,6 +305,25 @@ in {
       WorkingDirectory = "/home/${config.user.name}";
       ExecStart = "${pkgs.t3code}/bin/t3 serve --host 127.0.0.1 --port 3773 --tailscale-serve --tailscale-serve-port 8443";
       Restart = "always";
+      # API keys for the OpenCode instances T3 spawns (OpenRouter / Fireworks models).
+      EnvironmentFile = config.sops.templates."t3code.env".path;
+    };
+  };
+
+  # appbox decrypts with its SSH host key (not the personal age key, which unlocks every secret),
+  # and secrets/appbox.yaml holds only what the agents on this box need.
+  sops = {
+    age.sshKeyPaths = ["/etc/ssh/ssh_host_ed25519_key"];
+    secrets = {
+      openrouter-api-key.sopsFile = lib.snowfall.fs.get-file "secrets/appbox.yaml";
+      fireworks-api-key.sopsFile = lib.snowfall.fs.get-file "secrets/appbox.yaml";
+    };
+    templates."t3code.env" = {
+      content = ''
+        OPENROUTER_API_KEY=${config.sops.placeholder.openrouter-api-key}
+        FIREWORKS_API_KEY=${config.sops.placeholder.fireworks-api-key}
+      '';
+      restartUnits = ["t3code.service"];
     };
   };
 
