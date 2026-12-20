@@ -195,7 +195,7 @@ in {
       hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
       hl.bind(mod .. " + G", hl.dsp.group.toggle())
       hl.bind(mod .. " + ALT + CONTROL + SHIFT + L", hl.dsp.exec_cmd("${layoutToggle}/bin/hypr-layout-toggle"))
-      hl.bind(mod .. " + X", hl.dsp.group.lock_active({ action = "toggle" }))
+      hl.bind(mod .. " + X", hl.dsp.group.lock({ action = "toggle" }))
       hl.bind(mod .. " + Tab", hl.dsp.group.next())
       hl.bind(mod .. " + SHIFT + Tab", hl.dsp.group.prev())
 

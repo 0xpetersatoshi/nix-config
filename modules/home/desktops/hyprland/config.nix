@@ -44,6 +44,13 @@ in {
         ${concatMapStrings (command: "  hl.exec_cmd(${builtins.toJSON command})\n") autostart}end)
       '';
 
+      # Replaces the deprecated on_created_empty workspace rule
+      extraLuaFiles.scratchpad = ''
+        hl.on("workspace.created", function(ws)
+          if ws.name == "special:scratchpad" and ws.is_empty then hl.exec_cmd("ghostty") end
+        end)
+      '';
+
       settings = {
         monitor = mkIf (!cfg.multiMonitor.enable) cfg.monitor;
 
@@ -66,13 +73,7 @@ in {
           ++ map (n: {
             workspace = toString n;
             persistent = true;
-          }) [2 3 4 5]
-          ++ [
-            {
-              workspace = "special:scratchpad";
-              on_created_empty = "ghostty";
-            }
-          ];
+          }) [2 3 4 5];
 
         config = {
           input = {
