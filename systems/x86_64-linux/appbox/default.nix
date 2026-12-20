@@ -221,7 +221,11 @@ in {
     ip6tables -I nixos-fw -i ens20 -p tcp -m conntrack --ctstate NEW -j nixos-fw-refuse
   '';
 
-  # Generate SSH key for the user if it doesn't exist
+  # Pin GitHub's host key so agents never block on the interactive trust prompt.
+  programs.ssh.knownHosts."github.com".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
+
+  # Generate SSH key for the user if it doesn't exist. Its public key is registered on GitHub as
+  # both an authentication and a signing key.
   system.activationScripts.generateUserSSHKey = ''
     if [ ! -f /home/${config.user.name}/.ssh/id_ed25519 ]; then
       mkdir -p /home/${config.user.name}/.ssh
