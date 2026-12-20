@@ -286,7 +286,8 @@ in {
 
   # T3 Code server: web GUI for Claude Code, reachable from desktop/laptop/phone over the
   # tailnet. Binds loopback only; --tailscale-serve publishes it as HTTPS on the tailnet
-  # (works because the tailscale module sets the operator to this user).
+  # (works because the tailscale module sets the operator to this user). Serve must stay off
+  # 443: it binds the tailnet IP, which makes traefik's 0.0.0.0:443 publish fail to start.
   systemd.services.t3code = {
     description = "T3 Code server";
     after = ["network-online.target" "tailscaled.service"];
@@ -298,7 +299,7 @@ in {
     serviceConfig = {
       User = config.user.name;
       WorkingDirectory = "/home/${config.user.name}";
-      ExecStart = "${pkgs.t3code}/bin/t3 serve --host 127.0.0.1 --port 3773 --tailscale-serve";
+      ExecStart = "${pkgs.t3code}/bin/t3 serve --host 127.0.0.1 --port 3773 --tailscale-serve --tailscale-serve-port 8443";
       Restart = "always";
     };
   };
