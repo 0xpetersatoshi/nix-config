@@ -151,6 +151,7 @@ in {
   environment.systemPackages = with pkgs; [
     lshw
     pciutils
+    t3code # `t3 pair` / `t3 project` CLI for the t3code service below
   ];
 
   hardware = {
@@ -277,6 +278,25 @@ in {
         done
       done
     '';
+  };
+
+  # T3 Code server: web GUI for Claude Code, reachable from desktop/laptop/phone over the
+  # tailnet. Binds loopback only; --tailscale-serve publishes it as HTTPS on the tailnet
+  # (works because the tailscale module sets the operator to this user).
+  systemd.services.t3code = {
+    description = "T3 Code server";
+    after = ["network-online.target" "tailscaled.service"];
+    wants = ["network-online.target"];
+    wantedBy = ["multi-user.target"];
+    # Agents need these on PATH to work in repos; the per-user profile provides `claude`.
+    path = with pkgs; [git openssh nix bash coreutils tailscale "/etc/profiles/per-user/${config.user.name}"];
+    environment.HOME = "/home/${config.user.name}";
+    serviceConfig = {
+      User = config.user.name;
+      WorkingDirectory = "/home/${config.user.name}";
+      ExecStart = "${pkgs.t3code}/bin/t3 serve --host 127.0.0.1 --port 3773 --tailscale-serve";
+      Restart = "always";
+    };
   };
 
   system = {
