@@ -2,7 +2,6 @@
   config,
   lib,
   namespace,
-  pkgs,
   ...
 }:
 with lib;
@@ -14,13 +13,10 @@ in {
   };
 
   config = mkIf cfg.enable {
+    # No keybase-gui: nixpkgs marks it insecure (vendors EOL Electron). Use the `keybase` CLI.
     services = {
       keybase.enable = true;
       kbfs.enable = true;
     };
-
-    environment.systemPackages = with pkgs; [
-      keybase-gui
-    ];
   };
 }
