@@ -27,6 +27,7 @@ in {
         "ghostty"
         "kitty"
         "podman-desktop"
+        "t3-code"
         "visual-studio-code"
       ];
 

@@ -15,6 +15,7 @@ in {
   config = mkIf cfg.enable {
     home.packages = with pkgs; [
       insomnia
+      t3code
       stable.postman
       jetbrains.datagrip
     ];
