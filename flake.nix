@@ -6,6 +6,9 @@
     nixpkgs-stable.url = "github:nixos/nixpkgs/release-26.05";
     # Bumped independently (`nix flake update nixpkgs-opencode`) to get a fresh opencode without updating everything.
     nixpkgs-opencode.url = "github:nixos/nixpkgs/nixos-unstable";
+    # TODO: drop when the PROCHOT regression in 7.3.x is fixed. Framework kernel pinned to 7.3.0:
+    # 7.3.8 leaves PROCHOT asserted (MSR 0x64f = 0x10001), locking all cores at 400 MHz.
+    nixpkgs-kernel.url = "github:nixos/nixpkgs/1c89083e451e891152365b799595cf7790a43325";
 
     darwin = {
       url = "github:LnL7/nix-darwin/master";

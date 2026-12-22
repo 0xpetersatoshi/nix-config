@@ -74,7 +74,8 @@
 
   boot = {
     # Panther Lake (CPU + Xe3 iGPU) needs >= 6.17
-    kernelPackages = pkgs.linuxPackages_latest;
+    # TODO: back to pkgs.linuxPackages_latest when the PROCHOT regression is fixed (see flake.nix nixpkgs-kernel)
+    kernelPackages = inputs.nixpkgs-kernel.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linuxPackages_latest;
     loader.efi.efiSysMountPoint = "/boot";
   };
 
