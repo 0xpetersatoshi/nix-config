@@ -6,6 +6,7 @@
 
   cli.programs.nh.enable = true;
   cli.ai.claude-code.enable = true;
+  cli.ai.codex.enable = true;
   cli.ai.opencode.enable = true;
   cli.languages.go.enable = true;
   cli.languages.python.enable = true;

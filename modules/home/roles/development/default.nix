@@ -15,7 +15,6 @@ in {
   config = mkIf cfg.enable {
     home.packages = with pkgs; [
       buf
-      codex
       devcontainer
       doppler
       gh
@@ -66,6 +65,7 @@ in {
 
       ai = {
         claude-code.enable = true;
+        codex.enable = true;
         opencode.enable = true;
         pi.enable = true;
         omp.enable = true;
